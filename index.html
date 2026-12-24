@@ -6,24 +6,25 @@
 		<link rel="stylesheet" href="styles/style.css"/>
 		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
  
+		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>My Portfolio</title>
 </head>
 <body>
 
 		<nav>
 				<h2>Portfolio</h2>
-  <div class="burger-menu">
+  <button type="button" class="burger-menu" aria-label="Menu" aria-expanded="false">
     <span></span>
     <span></span>
     <span></span>
-  </div>
+  </button>
   
 
 				<ul class="links"> 
 						<li><a href=#home class="active">Home</a></li>
 						<li><a href="#about">About</a></li>
 						<li><a href="#skills">Skills</a></li>
-						<li><a href="#gallery">Gallery</a></li>
+						<li><a href="#gallery">Projects</a></li>
 						<li><a href="#contacts">Contacts</a></li>
 				</ul>
 		</nav>
@@ -41,7 +42,7 @@
   </div>
 </header>
 		
-		<section id="about"data-animate>
+		<section id="about">
 				<div class="card-about">
 	 			<h2>About Me</h2><br>
  				<p>Hi, I am <span>Carl Angelo Ibañez</span>. I am from Zamboanguita
@@ -56,35 +57,38 @@
 				</div>
 		</section>
 		
-<section id="skills"data-animate>
-		<div class="card-skills">
- 		<h2>Skills</h2>
- 		<div class="skills-list">
-      <p>HTML</p>
-      <div class="skill-bar"><span style="width:100%"></span></div>
-				    <p>CSS</p>
-      <div class="skill-bar"><span style="width:70%"></span></div>
-      <p>Java</p>
-      <div class="skill-bar"><span style="width:80%"></span></div>
-      <p>Python</p>
-      <div class="skill-bar"><span style="width:70%"></span></div>
-		 </div>
+<section id="skills">
+  <h2>Skills</h2>
+  <ul class="skills-list"><li>HTML</li><li>CSS</li><li>Java</li><li>Python</li></ul>
 </section>
 
-<section id="gallery"data-animate>
-		<div class="card-gallery">
-		<h2>Gallery</h2>
- 		<div class="container">
- 				<img class="image" src="images/img1.jpg">
- 				<img class="image" src="images/img2.jpg">
- 				<img class="image"src="images/img3.jpg">
-	 			<img class="image"src="images/img4.jpg">
-	 			<img class="image"src="images/img5.jpg">
-	 	</div>
-		</div>
+<section id="gallery">
+  <h2>Projects</h2>
+  <div class="projects">
+    <a class="card" href="#">
+      <img src="images/img1.jpg" alt="Project 1 preview" loading="lazy">
+      <h3>Project 1</h3>
+    </a>
+    <a class="card" href="#">
+      <img src="images/img2.jpg" alt="Project 2 preview" loading="lazy">
+      <h3>Project 2</h3>
+    </a>
+    <a class="card" href="#">
+      <img src="images/img3.jpg" alt="Project 3 preview" loading="lazy">
+      <h3>Project 3</h3>
+    </a>
+    <a class="card" href="#">
+      <img src="images/img4.jpg" alt="Project 4 preview" loading="lazy">
+      <h3>Project 4</h3>
+    </a>
+    <a class="card" href="#">
+      <img src="images/img5.jpg" alt="Project 5 preview" loading="lazy">
+      <h3>Project 5</h3>
+    </a>
+  </div>
 </section>
 
-<section id="contacts" data-animate>
+<section id="contacts">
   <div class="card-contacts">
     <h2>Contacts</h2>
 
@@ -101,24 +105,21 @@
     </div>
       
       <div class="form-container">
-        <form class="floating-form">
-        		<p>Name:</p>
-          <div class="form-group">
+        <form class="floating-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        		<div class="form-group">
           		
-            <input type="text" id="name" placeholder=" " required>
             <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder=" " required>
           </div>
 
-        		<p>Email:</p>
-          <div class="form-group">
-            <input type="email" id="email" placeholder=" " required>
+        		<div class="form-group">
             <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder=" " required>
           </div>
 
-        		<p>Message:</p>
-          <div class="form-group">
-            <textarea id="message" rows="4" placeholder=" " required></textarea>
+        		<div class="form-group">
             <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder=" " required></textarea>
           </div>
 
           <button type="submit">Send a Message</button>
@@ -142,27 +143,16 @@
 
 </section>
 		<script>
-		document.addEventListener('DOMContentLoaded', function() {
-      const container = document.querySelector('.container');
+		const burger = document.querySelector('.burger-menu');
+		const menu = document.querySelector('.links');
+		burger.addEventListener('click', () => {
+		  burger.setAttribute('aria-expanded', menu.classList.toggle('open'));
+		});
+		menu.addEventListener('click', () => {
+		  menu.classList.remove('open');
+		  burger.setAttribute('aria-expanded', false);
+		});
 
-      function autoScroll() {
-        container.scrollLeft += 0.5;
-        if (container.scrollLeft >= container.scrollWidth - container.offsetWidth) {
-          container.scrollLeft = 1;
-        }
-        requestAnimationFrame(autoScroll);
-      }
-
-      autoScroll();
-    });
-		
-		document.querySelector('.image').addEventListener('click', function() {
-  this.classList.add('clicked');
-  setTimeout(() => {
-    this.classList.remove('clicked');
-  }, 200);
-});
-		
 		const sections = document.querySelectorAll('section, header');
     const navLinks = document.querySelectorAll('.links a');
 
@@ -184,15 +174,7 @@
     });
 
     
-    const animated = document.querySelectorAll('[data-animate]');
-    const reveal = () => {
-      animated.forEach(el => {
-        const top = el.getBoundingClientRect().top;
-        if (top < window.innerHeight - 100) el.classList.add('visible');
-      });
-    };
-    window.addEventListener('scroll', reveal);
-    reveal();
+    
 		
 		
   </script>
